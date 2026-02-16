@@ -14,7 +14,7 @@ internal class Program
             options.RandomMax);
 
         // analyze input and keep only duplicated values with duplicates count
-        Dictionary<int, int> duplicates = DuplicateHelper.GetDuplicates(numbers);
+        List<DuplicateRow> duplicates = DuplicateHelper.GetDuplicateRows(numbers);
 
         OutputHelper.PrintDuplicates(duplicates);
     }

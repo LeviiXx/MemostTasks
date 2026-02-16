@@ -16,7 +16,7 @@ namespace Helpers
         public static AppOptions CreateDefault()
         {
             // smaller range => higher duplicates count, larger range => mostly 2-3.
-            int randomMax = Random.Shared.Next(1000, 60000);
+            int randomMax = Random.Shared.Next(1000, 75000);
 
             return new AppOptions(
                 arraySize: 1000000,

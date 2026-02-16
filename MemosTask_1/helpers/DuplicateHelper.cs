@@ -1,14 +1,14 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Helpers
 {
     public static class DuplicateHelper
     {
-        public static Dictionary<int, int> GetDuplicates(int[] numbers)
+        public static List<DuplicateRow> GetDuplicateRows(int[] numbers)
         {
-            // count all values and filter  duplicates
             Dictionary<int, int> counts = CountDuplicates(numbers);
-            return ExtractDuplicates(counts);
+            return BuildDuplicateRows(counts);
         }
 
         private static Dictionary<int, int> CountDuplicates(int[] numbers)
@@ -30,20 +30,26 @@ namespace Helpers
             return counts;
         }
 
-        private static Dictionary<int, int> ExtractDuplicates(Dictionary<int, int> counts)
+        private static List<DuplicateRow> BuildDuplicateRows(Dictionary<int, int> counts)
         {
-            Dictionary<int, int> duplicateCounts = new Dictionary<int, int>();
+            List<DuplicateRow> rows = new List<DuplicateRow>();
+            int currentIndex = 1;
 
-            foreach (KeyValuePair<int, int> pair in counts)
+            foreach (KeyValuePair<int, int> pair in counts.OrderBy(item => item.Key))
             {
-                // value is a duplicate if it appears at least twice.
+                int startIndex = currentIndex;
+                int endIndex = currentIndex + pair.Value - 1;
+
+                // value is a duplicate if it appears at least twice
                 if (pair.Value > 1)
                 {
-                    duplicateCounts[pair.Key] = pair.Value;
+                    rows.Add(new DuplicateRow(startIndex, endIndex, pair.Key, pair.Value));
                 }
+
+                currentIndex = endIndex + 1;
             }
 
-            return duplicateCounts;
+            return rows;
         }
     }
 }
